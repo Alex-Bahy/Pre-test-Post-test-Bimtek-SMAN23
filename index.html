@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3C49">
+<title>Pre/Post-Test Bimtek PID dan AI | SMAN 23 Maluku Tengah</title>
+<meta name="description" content="Pre-test dan post-test bimtek Papan Interaktif Digital (PID) dan Artificial Intelligence (AI) untuk guru SMAN 23 Maluku Tengah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --laut:#0B3C49; --laut-2:#12515F; --teal:#1B7F8C; --teal-soft:#DDF0F2;
+  --pala:#E8A33D; --pala-soft:#FCEFD6; --karang:#D9534F;
+  --bg:#EDF4F5; --surface:#FFFFFF; --text:#12262C; --muted:#5B7078; --line:#D3E1E4;
+  --ok:#1E9E6A; --shadow:0 10px 30px rgba(11,60,73,.10);
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --font-head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08171B; --surface:#0F2A31; --text:#E6F1F3; --muted:#92AAB1; --line:#1E3F48;
+    --teal-soft:#123A42; --pala-soft:#3A2E14; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08171B; --surface:#0F2A31; --text:#E6F1F3; --muted:#92AAB1; --line:#1E3F48;
+  --teal-soft:#123A42; --pala-soft:#3A2E14; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body); background:var(--bg); color:var(--text);
+  min-height:100vh; line-height:1.55; -webkit-tap-highlight-color:transparent;
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pala);outline-offset:2px}
+.hidden{display:none!important}
+
+/* ---------- Header ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--laut) 0%,var(--laut-2) 60%,var(--teal) 100%);
+  color:#fff; padding:calc(22px + env(safe-area-inset-top,0)) 20px 90px; position:relative; overflow:hidden;
+}
+.hero::after{ /* gelombang laut */
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:60px;
+  background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C150 0 300 0 450 24s300 36 450 12 225-30 300-18V60H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C150 0 300 0 450 24s300 36 450 12 225-30 300-18V60H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.hero-inner{max-width:820px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.school{font-size:.82rem;font-weight:600;opacity:.85;letter-spacing:.01em}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(1.55rem,4.6vw,2.4rem);line-height:1.12;margin-top:6px;max-width:20ch}
+.theme-btn{
+  flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;
+  transition:background .2s;
+}
+.theme-btn:hover{background:rgba(255,255,255,.22)}
+
+main{max-width:820px;margin:-62px auto 40px;padding:0 16px;position:relative;z-index:2}
+.card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:24px;border:1px solid var(--line)}
+@media(min-width:640px){.card{padding:34px}}
+
+/* ---------- Form awal ---------- */
+.card h2{font-family:var(--font-head);font-size:1.4rem;line-height:1.2;margin-bottom:6px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.field{margin-bottom:16px}
+label,.label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+input[type=text]{
+  width:100%;padding:13px 14px;border-radius:var(--r-md);border:1.5px solid var(--line);
+  background:var(--bg);transition:border-color .15s,box-shadow .15s;
+}
+input[type=text]:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{
+  margin:0;text-align:center;padding:13px 10px;border:1.5px solid var(--line);border-radius:var(--r-md);
+  cursor:pointer;background:var(--bg);font-weight:700;transition:all .15s;
+}
+.seg input:checked+label{background:var(--laut);border-color:var(--laut);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--pala);outline-offset:2px}
+.info{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 4px;
+}
+.info div{background:var(--teal-soft);border-radius:var(--r-md);padding:12px 10px;text-align:center}
+.info b{display:block;font-family:var(--font-head);font-size:1.35rem;line-height:1.1}
+.info span{font-size:.78rem;color:var(--muted)}
+.rules{margin:16px 0 22px;padding:14px 16px;border-radius:var(--r-md);background:var(--pala-soft);font-size:.88rem}
+.rules ul{margin:6px 0 0 18px}
+.error{color:var(--karang);font-size:.88rem;margin-top:6px;min-height:1.2em;font-weight:600}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  padding:14px 22px;border-radius:var(--r-md);font-weight:700;font-size:1rem;transition:transform .12s,box-shadow .2s,background .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--pala);color:#2B1B00;box-shadow:0 6px 16px rgba(232,163,61,.35)}
+.btn-primary:hover{box-shadow:0 8px 22px rgba(232,163,61,.5)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.btn-ghost:hover{background:var(--bg)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn-block{width:100%}
+
+/* ---------- Kuis ---------- */
+.quiz-top{
+  position:sticky;top:0;z-index:5;margin:-24px -24px 20px;padding:14px 24px 12px;
+  background:var(--surface);border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:1px solid var(--line);
+}
+@media(min-width:640px){.quiz-top{margin:-34px -34px 24px;padding:16px 34px 14px}}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.who{font-size:.85rem;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who b{color:var(--text)}
+.timer{
+  flex:none;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-weight:700;
+  background:var(--teal-soft);padding:6px 12px;border-radius:99px;font-size:.95rem;
+}
+.timer.warn{background:var(--pala-soft);color:#9A5B00}
+.timer.danger{background:#FBE0DF;color:var(--karang);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--pala));border-radius:99px;transition:width .35s ease}
+
+.group-tag{
+  display:inline-block;font-size:.8rem;font-weight:600;color:var(--teal);background:var(--teal-soft);
+  padding:4px 11px;border-radius:99px;margin-bottom:12px;
+}
+.qno{font-size:.88rem;color:var(--muted);font-weight:600}
+.question{font-family:var(--font-head);font-weight:600;font-size:clamp(1.2rem,3.6vw,1.55rem);line-height:1.3;margin:4px 0 20px}
+.options{display:grid;gap:11px}
+.opt{
+  display:flex;gap:14px;align-items:center;text-align:left;width:100%;cursor:pointer;
+  padding:14px 16px;border-radius:var(--r-md);background:var(--bg);border:1.5px solid var(--line);
+  transition:border-color .15s,background .15s,transform .12s;
+}
+.opt:hover{border-color:var(--teal)}
+.opt:active{transform:scale(.99)}
+.opt .k{
+  flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;background:var(--surface);border:1.5px solid var(--line);transition:all .15s;
+}
+.opt.sel{background:var(--teal-soft);border-color:var(--teal)}
+.opt.sel .k{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.08)}
+.opt .t{font-size:1rem}
+
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.nav .btn{flex:1}
+@media(min-width:640px){.nav .btn{flex:none;min-width:150px}}
+
+.grid-wrap{margin-top:26px;padding-top:18px;border-top:1px dashed var(--line)}
+.grid-title{font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(15,1fr)}}
+.grid button{
+  aspect-ratio:1;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--bg);
+  cursor:pointer;font-weight:700;font-size:.9rem;transition:all .15s;
+}
+.grid button.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid button.cur{border-color:var(--pala);box-shadow:0 0 0 3px var(--pala-soft)}
+
+/* ---------- Hasil ---------- */
+.result{text-align:center}
+.ring{position:relative;width:190px;height:190px;margin:6px auto 14px}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--teal);stroke-dasharray:534;stroke-dashoffset:534;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center}
+.ring .num b{font-family:var(--font-head);font-size:3rem;line-height:1;font-weight:800}
+.ring .num span{font-size:.85rem;color:var(--muted)}
+.badge{display:inline-block;padding:6px 16px;border-radius:99px;font-weight:700;margin-bottom:6px}
+.badge.baik{background:#D6F3E6;color:#0F6B47}
+.badge.cukup{background:var(--pala-soft);color:#9A5B00}
+.badge.kurang{background:#FBE0DF;color:var(--karang)}
+.groups{text-align:left;margin:26px 0 8px;display:grid;gap:14px}
+.g-row .g-head{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;font-weight:600;margin-bottom:6px}
+.g-row .g-head span:last-child{flex:none}
+.g-row .bar i{transition-duration:1.2s}
+.note{font-size:.88rem;color:var(--muted);margin-top:16px}
+.saved{
+  display:flex;gap:10px;align-items:center;justify-content:center;font-size:.88rem;color:var(--ok);font-weight:600;margin-top:12px;
+}
+
+/* ---------- Modal & toast ---------- */
+.overlay{position:fixed;inset:0;background:rgba(5,20,25,.6);display:grid;place-items:center;padding:20px;z-index:50;backdrop-filter:blur(3px)}
+.modal{background:var(--surface);border-radius:var(--r-lg);padding:26px;max-width:420px;width:100%;box-shadow:var(--shadow);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.modal h3{font-family:var(--font-head);font-size:1.25rem;margin-bottom:8px}
+.modal p{color:var(--muted);margin-bottom:20px}
+.modal .row{display:flex;gap:10px}
+.modal .row .btn{flex:1}
+.spinner{width:20px;height:20px;border-radius:50%;border:3px solid rgba(43,27,0,.25);border-top-color:#2B1B00;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%);
+  background:var(--laut);color:#fff;padding:11px 18px;border-radius:99px;font-size:.9rem;z-index:60;
+  box-shadow:var(--shadow);max-width:92vw;text-align:center;
+}
+footer{text-align:center;font-size:.8rem;color:var(--muted);padding:0 16px 28px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="school">SMAN 23 Maluku Tengah</div>
+      <h1>Pre/Post-Test Bimtek PID dan AI</h1>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Ganti tema terang atau gelap" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ===== LAYAR 1: DATA PESERTA ===== -->
+  <section class="card" id="screenIntro">
+    <h2>Isi data Anda untuk memulai</h2>
+    <p class="sub">Penguatan pembelajaran melalui Papan Interaktif Digital (PID) dan Artificial Intelligence (AI).</p>
+
+    <div class="field">
+      <label for="nama">Nama lengkap</label>
+      <input type="text" id="nama" autocomplete="name" maxlength="100" placeholder="Contoh: Maria Latuconsina, S.Pd.">
+    </div>
+    <div class="field">
+      <label for="mapel">Mata pelajaran</label>
+      <input type="text" id="mapel" list="daftarMapel" maxlength="100" placeholder="Contoh: Biologi">
+      <datalist id="daftarMapel">
+        <option>Matematika</option><option>Bahasa Indonesia</option><option>Bahasa Inggris</option>
+        <option>Fisika</option><option>Kimia</option><option>Biologi</option><option>Sejarah</option>
+        <option>Geografi</option><option>Ekonomi</option><option>Sosiologi</option>
+        <option>Pendidikan Agama</option><option>PPKn</option><option>PJOK</option>
+        <option>Seni Budaya</option><option>Informatika</option><option>Bimbingan Konseling</option>
+      </datalist>
+    </div>
+    <div class="field">
+      <span class="label">Jenis tes</span>
+      <div class="seg" role="radiogroup" aria-label="Jenis tes">
+        <input type="radio" name="jenis" id="jPre" value="Pre-test" checked><label for="jPre">Pre-test</label>
+        <input type="radio" name="jenis" id="jPost" value="Post-test"><label for="jPost">Post-test</label>
+      </div>
+    </div>
+
+    <div class="info">
+      <div><b>15</b><span>soal pilihan ganda</span></div>
+      <div><b>15</b><span>menit</span></div>
+      <div><b>1</b><span>kali per jenis tes</span></div>
+    </div>
+    <div class="rules">
+      <b>Sebelum mulai</b>
+      <ul>
+        <li>Hasil tes dipakai untuk mengetahui kebutuhan belajar, bukan untuk kelulusan.</li>
+        <li>Kerjakan secara mandiri. Pilih satu jawaban paling tepat.</li>
+        <li>Waktu berjalan sejak tombol Mulai ditekan dan jawaban terkirim otomatis saat waktu habis.</li>
+      </ul>
+    </div>
+    <div class="error" id="introError" role="alert"></div>
+    <button class="btn btn-primary btn-block" id="startBtn" type="button">Mulai mengerjakan</button>
+  </section>
+
+  <!-- ===== LAYAR 2: KUIS ===== -->
+  <section class="card hidden" id="screenQuiz" aria-live="polite">
+    <div class="quiz-top">
+      <div class="quiz-meta">
+        <div class="who" id="who"></div>
+        <div class="timer" id="timer" role="timer" aria-label="Sisa waktu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+          <span id="timerText">15:00</span>
+        </div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+    </div>
+
+    <div class="group-tag" id="groupTag"></div>
+    <div class="qno" id="qno"></div>
+    <div class="question" id="qtext"></div>
+    <div class="options" id="options" role="radiogroup" aria-labelledby="qtext"></div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="prevBtn" type="button">Sebelumnya</button>
+      <button class="btn btn-teal" id="nextBtn" type="button">Berikutnya</button>
+    </div>
+
+    <div class="grid-wrap">
+      <div class="grid-title"><span>Navigasi soal</span><span id="answeredCount"></span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== LAYAR 3: HASIL ===== -->
+  <section class="card result hidden" id="screenResult">
+    <h2 id="resTitle">Terima kasih</h2>
+    <p class="sub" id="resSub"></p>
+    <div class="ring">
+      <svg viewBox="0 0 190 190" aria-hidden="true"><circle class="bg" cx="95" cy="95" r="85"/><circle class="fg" id="ringFg" cx="95" cy="95" r="85"/></svg>
+      <div class="num"><b id="resScore">0</b><span id="resCount"></span></div>
+    </div>
+    <div class="badge" id="resBadge"></div>
+    <div class="groups" id="resGroups"></div>
+    <p class="note" id="resNote"></p>
+    <div class="saved" id="resSaved">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      Jawaban Anda sudah tersimpan
+    </div>
+    <button class="btn btn-ghost" id="againBtn" type="button" style="margin-top:22px">Kembali ke halaman awal</button>
+  </section>
+</main>
+
+<footer>Bimtek PID dan AI &middot; SMAN 23 Maluku Tengah</footer>
+
+<!-- Modal konfirmasi / kirim -->
+<div class="overlay hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <div class="row" id="mActions"></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   PENGATURAN
+   Tempel URL Web App Google Apps Script (berakhiran /exec) di bawah ini.
+   ===================================================================== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1kQt-yT6hvSSzSECI9dP-I4VAGHlKHC43jsv5R-_F9NjXPj8VgVzueeSEk1nhIfv_/exec';
+const DURASI_MENIT = 15;
+const STORAGE_KEY = 'bimtek_pid_ai_sesi_v1';
+
+/* =====================================================================
+   SOAL (kunci jawaban ada di code.gs, bukan di sini)
+   ===================================================================== */
+const KELOMPOK = [
+  { nama: 'Materi 2: Perancangan pembelajaran interaktif', dari: 0, sampai: 4 },
+  { nama: 'Materi 3: Pengembangan media dan ekosistem digital', dari: 5, sampai: 9 },
+  { nama: 'Materi 4: Asesmen, umpan balik, dan refleksi', dari: 10, sampai: 14 }
+];
+
+const SOAL = [
+  { q: 'Manakah contoh aktivitas pembelajaran interaktif di papan interaktif digital (PID)?',
+    o: ['Guru menampilkan slide berisi teks panjang lalu membacanya','Murid memindahkan label pada gambar di layar','Guru memutar video tanpa jeda sampai selesai','Guru menulis di layar sementara murid hanya mencatat'] },
+  { q: 'Aktivitas drag and drop paling tepat digunakan untuk …',
+    o: ['Menghitung nilai rata-rata kelas','Mengubah kecerahan layar','Menjodohkan istilah dengan definisinya atau mengelompokkan gambar','Membersihkan layar PID'] },
+  { q: 'Langkah pertama dalam merancang aktivitas pembelajaran interaktif adalah …',
+    o: ['Memilih aplikasi yang sedang populer','Menentukan tujuan pembelajaran yang ingin dicapai','Membuat soal sebanyak mungkin','Mengunduh banyak templat'] },
+  { q: 'Aplikasi yang cocok untuk kuis yang dijawab murid dari perangkat masing-masing dan hasilnya tampil di layar adalah …',
+    o: ['Kahoot','Google Earth','PhET','GeoGebra'] },
+  { q: 'Jika koneksi internet sekolah tidak stabil saat pembelajaran, langkah yang paling tepat adalah …',
+    o: ['Membatalkan aktivitas interaktif','Meminta murid menunggu sampai internet tersambung','Mengganti seluruh kegiatan dengan ceramah','Menyiapkan versi luring, misalnya aktivitas di PowerPoint atau file yang sudah diunduh'] },
+  { q: 'Sebelum memakai gambar atau video dari internet untuk bahan ajar, guru sebaiknya …',
+    o: ['Mengunduh gambar pertama yang muncul','Memakai gambar apa pun selama menarik','Memeriksa lisensi dan mencantumkan sumbernya','Menghapus keterangan sumber agar slide terlihat rapi'] },
+  { q: 'Aplikasi yang menyediakan simulasi interaktif untuk fisika, kimia, biologi, dan matematika adalah …',
+    o: ['Padlet','PhET','Mentimeter','Wordwall'] },
+  { q: 'Manfaat membagikan materi melalui kode QR yang ditampilkan di PID adalah …',
+    o: ['Menambah kecerahan layar','Menggantikan fungsi stylus','Mempercepat koneksi internet','Murid dapat memindai kode untuk membuka materi tanpa mengetik tautan'] },
+  { q: 'Fungsi utama LMS seperti Google Classroom adalah …',
+    o: ['Mengelola kelas daring, yaitu membagikan materi, tugas, dan nilai','Membuat simulasi 3D','Mengedit video pembelajaran','Mengukur kecepatan internet'] },
+  { q: 'Prinsip yang tepat dalam membuat slide untuk ditampilkan di PID adalah …',
+    o: ['Memuat teks sebanyak mungkin agar lengkap','Memakai huruf kecil agar semua muat','Memakai huruf cukup besar, kontras jelas, dan teks ringkas','Memakai warna sebanyak mungkin agar menarik'] },
+  { q: 'Asesmen formatif adalah …',
+    o: ['Ujian akhir tahun','Penilaian khusus untuk pengisian rapor','Penentuan kelulusan murid','Asesmen selama proses pembelajaran untuk memantau pemahaman dan memperbaiki pembelajaran'] },
+  { q: 'Exit ticket adalah …',
+    o: ['Pertanyaan singkat di akhir pelajaran untuk mengetahui apa yang sudah dan belum dipahami murid','Tugas rumah yang panjang','Tiket masuk ruang ujian','Catatan keterlambatan murid'] },
+  { q: 'Keunggulan kuis digital sebagai asesmen formatif adalah …',
+    o: ['Harus dikoreksi satu per satu secara manual','Hasil terkumpul otomatis dan guru dapat melihat soal yang paling sering dijawab salah','Hanya dapat dipakai pada akhir semester','Dapat menggantikan semua jenis penilaian'] },
+  { q: 'Umpan balik yang efektif kepada murid bersifat …',
+    o: ['Hanya berupa nilai angka','Diberikan di akhir semester','Spesifik, tepat waktu, dan menunjukkan langkah perbaikan','Membandingkan murid dengan temannya'] },
+  { q: 'Refleksi guru setelah melakukan asesmen sebaiknya digunakan untuk …',
+    o: ['Menyesuaikan pembelajaran berikutnya berdasarkan hasil asesmen','Menyimpan hasil tanpa dibahas','Menyalahkan murid yang nilainya rendah','Mengulang materi yang sama persis'] }
+];
+const HURUF = ['A', 'B', 'C', 'D'];
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+let sesi = null;          // { nama, mapel, jenis, jawaban[], idx, mulai, selesaiPada }
+let tick = null;
+let sedangKirim = false;
+let sudahKirim = false;
+
+/* ---------- util ---------- */
+function showScreen(name){
+  ['screenIntro','screenQuiz','screenResult'].forEach(id => $(id).classList.add('hidden'));
+  $(name).classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+function simpan(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sesi)); } catch (e) {} }
+function hapusSimpanan(){ try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
+function fmt(detik){
+  const m = Math.floor(detik / 60), s = detik % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function kelompokDari(i){ return KELOMPOK.find(k => i >= k.dari && i <= k.sampai); }
+
+function modal(judul, teks, tombol){
+  $('mTitle').textContent = judul; $('mText').textContent = teks;
+  const a = $('mActions'); a.innerHTML = '';
+  tombol.forEach(b => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'btn ' + b.kelas; el.textContent = b.label;
+    el.addEventListener('click', b.aksi); a.appendChild(el);
+  });
+  $('modal').classList.remove('hidden');
+  const first = a.querySelector('button'); if (first) first.focus();
+}
+function tutupModal(){ $('modal').classList.add('hidden'); }
+
+/* ---------- tema ---------- */
+(function initTema(){
+  const saved = localStorage.getItem('tema');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  $('themeBtn').addEventListener('click', () => {
+    const dark = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() === '#08171B';
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('tema', next); } catch (e) {}
+  });
+})();
+
+/* =====================================================================
+   MULAI
+   ===================================================================== */
+$('startBtn').addEventListener('click', () => {
+  const nama = $('nama').value.trim().replace(/\s+/g, ' ');
+  const mapel = $('mapel').value.trim().replace(/\s+/g, ' ');
+  const jenis = document.querySelector('input[name=jenis]:checked').value;
+  const err = $('introError'); err.textContent = '';
+
+  if (nama.length < 3) { err.textContent = 'Isi nama lengkap Anda (minimal 3 huruf).'; $('nama').focus(); return; }
+  if (mapel.length < 2) { err.textContent = 'Isi mata pelajaran yang Anda ampu.'; $('mapel').focus(); return; }
+
+  const sekarang = Date.now();
+  sesi = {
+    nama, mapel, jenis,
+    jawaban: new Array(SOAL.length).fill(''),
+    idx: 0, mulai: sekarang,
+    selesaiPada: sekarang + DURASI_MENIT * 60 * 1000
+  };
+  sudahKirim = false;
+  simpan(); mulaiKuis();
+});
+
+function mulaiKuis(){
+  $('who').innerHTML = '';
+  const b = document.createElement('b'); b.textContent = sesi.nama;
+  $('who').append(b, ' · ' + sesi.jenis);
+  buildGrid(); render(); showScreen('screenQuiz');
+  clearInterval(tick); tick = setInterval(updateTimer, 250); updateTimer();
+}
+
+/* =====================================================================
+   RENDER SOAL
+   ===================================================================== */
+function buildGrid(){
+  const g = $('grid'); g.innerHTML = '';
+  SOAL.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', 'Soal ' + (i + 1));
+    b.addEventListener('click', () => { sesi.idx = i; simpan(); render(); });
+    g.appendChild(b);
+  });
+}
+
+function render(){
+  const i = sesi.idx, s = SOAL[i];
+  $('groupTag').textContent = kelompokDari(i).nama;
+  $('qno').textContent = 'Soal ' + (i + 1) + ' dari ' + SOAL.length;
+  $('qtext').textContent = s.q;
+
+  const box = $('options'); box.innerHTML = '';
+  s.o.forEach((teks, n) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'opt' + (sesi.jawaban[i] === HURUF[n] ? ' sel' : '');
+    btn.setAttribute('role', 'radio'); btn.setAttribute('aria-checked', sesi.jawaban[i] === HURUF[n]);
+    const k = document.createElement('span'); k.className = 'k'; k.textContent = HURUF[n];
+    const t = document.createElement('span'); t.className = 't'; t.textContent = teks;
+    btn.append(k, t);
+    btn.addEventListener('click', () => pilih(HURUF[n]));
+    box.appendChild(btn);
+  });
+
+  $('prevBtn').disabled = i === 0;
+  const terakhir = i === SOAL.length - 1;
+  $('nextBtn').textContent = terakhir ? 'Selesai dan kirim' : 'Berikutnya';
+  $('nextBtn').className = 'btn ' + (terakhir ? 'btn-primary' : 'btn-teal');
+  updateProgress();
+}
+
+function updateProgress(){
+  const terjawab = sesi.jawaban.filter(Boolean).length;
+  $('progress').style.width = (terjawab / SOAL.length * 100) + '%';
+  $('answeredCount').textContent = terjawab + ' dari ' + SOAL.length + ' terjawab';
+  [...$('grid').children].forEach((b, i) => {
+    b.classList.toggle('done', !!sesi.jawaban[i]);
+    b.classList.toggle('cur', i === sesi.idx);
+  });
+}
+
+function pilih(h){
+  sesi.jawaban[sesi.idx] = h; simpan(); render();
+}
+
+$('prevBtn').addEventListener('click', () => { if (sesi.idx > 0) { sesi.idx--; simpan(); render(); } });
+$('nextBtn').addEventListener('click', () => {
+  if (sesi.idx < SOAL.length - 1) { sesi.idx++; simpan(); render(); }
+  else konfirmasiKirim();
+});
+
+/* pintasan keyboard: A-D untuk jawab, panah untuk pindah soal */
+document.addEventListener('keydown', (e) => {
+  if (!sesi || $('screenQuiz').classList.contains('hidden') || !$('modal').classList.contains('hidden')) return;
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toUpperCase();
+  if (HURUF.includes(k)) pilih(k);
+  else if (e.key === 'ArrowRight' && sesi.idx < SOAL.length - 1) { sesi.idx++; simpan(); render(); }
+  else if (e.key === 'ArrowLeft' && sesi.idx > 0) { sesi.idx--; simpan(); render(); }
+});
+
+/* =====================================================================
+   TIMER
+   ===================================================================== */
+function updateTimer(){
+  const sisa = Math.max(0, Math.round((sesi.selesaiPada - Date.now()) / 1000));
+  $('timerText').textContent = fmt(sisa);
+  const t = $('timer');
+  t.classList.toggle('warn', sisa <= 300 && sisa > 120);
+  t.classList.toggle('danger', sisa <= 120);
+  if (sisa <= 0 && !sedangKirim) {
+    clearInterval(tick); tutupModal();
+    toast('Waktu habis. Jawaban dikirim otomatis.');
+    kirim(true);
+  }
+}
+
+/* =====================================================================
+   KIRIM
+   ===================================================================== */
+function konfirmasiKirim(){
+  const kosong = sesi.jawaban.filter(j => !j).length;
+  const teks = kosong > 0
+    ? kosong + ' soal belum dijawab. Soal kosong dihitung salah. Kirim sekarang?'
+    : 'Semua soal sudah dijawab. Jawaban tidak bisa diubah setelah dikirim.';
+  modal('Kirim jawaban?', teks, [
+    { label: 'Periksa lagi', kelas: 'btn-ghost', aksi: tutupModal },
+    { label: 'Kirim', kelas: 'btn-primary', aksi: () => { tutupModal(); kirim(false); } }
+  ]);
+}
+
+async function kirim(waktuHabis){
+  if (sedangKirim) return;
+  sedangKirim = true; clearInterval(tick);
+
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf('GANTI_DENGAN') === 0) {
+    sedangKirim = false;
+    return gagal('URL Web App belum diatur. Hubungi panitia.', waktuHabis);
+  }
+
+  tampilMemuat();
+  const durasi = Math.min(DURASI_MENIT * 60, Math.round((Date.now() - sesi.mulai) / 1000));
+  const payload = { nama: sesi.nama, mapel: sesi.mapel, jenis: sesi.jenis, jawaban: sesi.jawaban, durasi, waktuHabis };
+
+  try {
+    // text/plain menghindari preflight CORS pada Apps Script
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    sedangKirim = false;
+    tutupModal();
+    if (data.ok) { sudahKirim = true; hapusSimpanan(); tampilHasil(data); }
+    else if (data.duplikat) { hapusSimpanan(); tampilDuplikat(data.pesan); }
+    else gagal(data.pesan || 'Pengiriman gagal.', waktuHabis);
+  } catch (e) {
+    sedangKirim = false; tutupModal();
+    gagal('Koneksi bermasalah. Jawaban Anda masih tersimpan di perangkat ini.', waktuHabis);
+  }
+}
+
+function tampilMemuat(){
+  $('mTitle').textContent = 'Mengirim jawaban…';
+  $('mText').textContent = 'Jangan tutup halaman ini.';
+  const a = $('mActions'); a.innerHTML = '';
+  const sp = document.createElement('div'); sp.className = 'spinner';
+  sp.style.cssText = 'border-color:rgba(27,127,140,.25);border-top-color:var(--teal);margin:0 auto';
+  a.appendChild(sp);
+  $('modal').classList.remove('hidden');
+}
+
+function gagal(pesan, waktuHabis){
+  modal('Jawaban belum terkirim', pesan, [
+    { label: 'Coba kirim lagi', kelas: 'btn-primary', aksi: () => { tutupModal(); kirim(waktuHabis); } }
+  ]);
+}
+
+function tampilDuplikat(pesan){
+  modal('Sudah tercatat', pesan, [
+    { label: 'Kembali ke awal', kelas: 'btn-teal', aksi: () => { tutupModal(); resetKeAwal(); } }
+  ]);
+}
+
+/* =====================================================================
+   HASIL
+   ===================================================================== */
+function tampilHasil(d){
+  $('resTitle').textContent = 'Terima kasih, ' + sesi.nama.split(' ')[0];
+  $('resSub').textContent = sesi.jenis + ' selesai dikerjakan.';
+  $('resCount').textContent = d.benar + ' dari ' + d.total + ' benar';
+
+  const skor = Math.round(d.skor);
+  const badge = $('resBadge');
+  badge.className = 'badge ' + (skor >= 80 ? 'baik' : skor >= 60 ? 'cukup' : 'kurang');
+  badge.textContent = skor >= 80 ? 'Pemahaman baik' : skor >= 60 ? 'Pemahaman cukup' : 'Perlu penguatan';
+
+  const box = $('resGroups'); box.innerHTML = '';
+  let terendah = null;
+  d.kelompok.forEach(k => {
+    const row = document.createElement('div'); row.className = 'g-row';
+    const head = document.createElement('div'); head.className = 'g-head';
+    const a = document.createElement('span'); a.textContent = k.nama;
+    const b = document.createElement('span'); b.textContent = k.benar + '/' + k.total;
+    head.append(a, b);
+    const bar = document.createElement('div'); bar.className = 'bar';
+    const fill = document.createElement('i'); bar.appendChild(fill);
+    row.append(head, bar); box.appendChild(row);
+    setTimeout(() => { fill.style.width = (k.benar / k.total * 100) + '%'; }, 150);
+    if (!terendah || k.benar < terendah.benar) terendah = k;
+  });
+
+  $('resNote').textContent = sesi.jenis === 'Pre-test'
+    ? 'Hasil ini membantu fasilitator menekankan bagian yang paling Anda butuhkan. Bagian dengan nilai terendah: ' + terendah.nama + '.'
+    : 'Skor post-test akan dibandingkan dengan pre-test untuk melihat peningkatan pemahaman Anda.';
+
+  showScreen('screenResult');
+  const fg = $('ringFg');
+  setTimeout(() => { fg.style.strokeDashoffset = 534 - (534 * d.skor / 100); }, 100);
+  animasiAngka($('resScore'), skor);
+}
+
+function animasiAngka(el, target){
+  const mulai = performance.now(), dur = 1200;
+  (function frame(now){
+    const p = Math.min(1, (now - mulai) / dur);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(frame);
+  })(mulai);
+}
+
+function resetKeAwal(){
+  sesi = null; sudahKirim = false; sedangKirim = false;
+  $('introError').textContent = '';
+  $('nama').value = ''; $('mapel').value = '';
+  $('ringFg').style.strokeDashoffset = 534;
+  showScreen('screenIntro');
+}
+$('againBtn').addEventListener('click', resetKeAwal);
+
+/* =====================================================================
+   PEMULIHAN SESI (jika halaman tertutup/ter-refresh saat tes berjalan)
+   ===================================================================== */
+(function pulihkan(){
+  let tersimpan = null;
+  try { tersimpan = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+  if (!tersimpan || !Array.isArray(tersimpan.jawaban) || tersimpan.jawaban.length !== SOAL.length) return;
+  sesi = tersimpan;
+  mulaiKuis();
+  toast('Sesi sebelumnya dilanjutkan.');
+})();
+
+window.addEventListener('beforeunload', (e) => {
+  if (sesi && !sudahKirim && !$('screenQuiz').classList.contains('hidden')) { e.preventDefault(); e.returnValue = ''; }
+});
+</script>
+</body>
+</html>
